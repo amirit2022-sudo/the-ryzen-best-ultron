@@ -97,11 +97,11 @@ pyperclip = LazyModule("pyperclip")
 # waits that the input stack itself needs, and making them generous here would
 # be paying twice.
 # ---------------------------------------------------------------------------
-MOVE_S = 0.16          # cursor travel, long enough for hover states to fire
-HOVER_S = 0.05         # let a hover-activated control notice the cursor
-AFTER_CLICK_S = 0.05
+MOVE_S = 0.16          # pointer movement is a jump; nonzero enables the hover nudge
+HOVER_S = 0.05         # preserve enough time for hover menus to activate reliably
+AFTER_CLICK_S = 0.02
 DRAG_HOLD_S = 0.12     # held still at the end of a drag before letting go
-AFTER_KEY_S = 0.03
+AFTER_KEY_S = 0.015
 CHORD_GAP_S = 0.025    # between the keys of a chord, going down and coming up
 KEY_HOLD_S = 0.05      # how long the last key is held
 CLIPBOARD_S = 0.07     # the clipboard is asynchronous on every platform
@@ -1077,11 +1077,12 @@ def type_text(text: str, *, target: Optional[Target] = None,
             return refusal
         assert point is not None
         label, origin = point.label, point.origin
-        clicked = click(target)
-        if not clicked.ok:
-            return _fail("type", f"the field could not be focused: {clicked.error}",
-                         target=label, origin=origin)
-        time.sleep(HOVER_S)
+        if not target.focused:
+            clicked = click(target)
+            if not clicked.ok:
+                return _fail("type", f"the field could not be focused: {clicked.error}",
+                             target=label, origin=origin)
+            time.sleep(HOVER_S)
     elif _self_has_keyboard():
         return _fail("type", SELF_FOCUS)
 

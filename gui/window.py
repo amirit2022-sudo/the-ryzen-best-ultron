@@ -2262,6 +2262,9 @@ class MainWindow(QMainWindow):
                 pass
 
     def _set_screen_agent_active(self, enabled: bool):
+        root = getattr(self, "_hud_root", None) or self.centralWidget()
+        if hasattr(root, "set_screen_agent_active"):
+            root.set_screen_agent_active(bool(enabled))
         if enabled:
             if self._cursor_pip is None:
                 try:

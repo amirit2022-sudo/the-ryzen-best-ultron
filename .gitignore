@@ -32,6 +32,7 @@ memory/user_location.tmp
 memory/*.db
 memory/face_access/
 memory/tasks/
+memory/iris_checkpoint.json
 memory/conversations.jsonl
 memory/routines.json
 memory/long_term.json

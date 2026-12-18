@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 import random
 
-from PyQt6.QtCore import QLineF, QPointF, QRectF, Qt, pyqtSignal
+from PyQt6.QtCore import QLineF, QPointF, QRectF, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import (
     QBrush, QColor, QFont, QLinearGradient, QPainter, QPainterPath, QPen, QPixmap,
     QPolygonF, QRadialGradient,
@@ -103,9 +103,28 @@ class HudRoot(QWidget):
         self._lines: list[list[QPointF]] = []
         self._core: tuple[float, float, float] | None = None
         self._screen_control_active = False
+        self._screen_agent_active = False
+        self._screen_agent_phase = 0.0
+        self._screen_agent_timer = QTimer(self)
+        self._screen_agent_timer.setInterval(45)
+        self._screen_agent_timer.timeout.connect(self._pulse_screen_agent_border)
 
     def set_screen_control_active(self, active: bool) -> None:
         self._screen_control_active = bool(active)
+        self.update()
+
+    def set_screen_agent_active(self, active: bool) -> None:
+        self._screen_agent_active = bool(active)
+        if self._screen_agent_active:
+            if not self._screen_agent_timer.isActive():
+                self._screen_agent_timer.start()
+        else:
+            self._screen_agent_timer.stop()
+            self._screen_agent_phase = 0.0
+        self.update()
+
+    def _pulse_screen_agent_border(self) -> None:
+        self._screen_agent_phase = (self._screen_agent_phase + 0.11) % (math.tau)
         self.update()
 
     def set_geometry_hints(self, lines, core) -> None:
@@ -141,7 +160,15 @@ class HudRoot(QWidget):
             # A clear, persistent blue perimeter tells the user that JARVIS
             # currently has permission to interact with the desktop.
             p.setBrush(Qt.BrushStyle.NoBrush)
-            for width, alpha in ((12, 24), (6, 42), (2, 205)):
+            if self._screen_agent_active:
+                breath = (math.sin(self._screen_agent_phase) + 1.0) / 2.0
+                layers = ((22, int(24 + 17 * breath)),
+                          (14, int(38 + 22 * breath)),
+                          (7, int(65 + 28 * breath)),
+                          (2, int(215 + 35 * breath)))
+            else:
+                layers = ((12, 24), (6, 42), (2, 205))
+            for width, alpha in layers:
                 blue = QColor("#398cff")
                 blue.setAlpha(alpha)
                 p.setPen(QPen(blue, width))
