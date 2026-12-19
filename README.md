@@ -1,6 +1,6 @@
 Ryzen’s Journey: From a Command Prompt to a More Capable Assistant
 Ryzen began as a personal project with a big ambition: to make a computer assistant that could listen, speak, understand the desktop, and help with everyday tasks. At first, the goal was simple—get a Python assistant running from the command prompt. Then the project grew into a voice-driven desktop companion inspired by assistants like Jarvis.
-
+i named it ryzen but the repo name is jarvis cockpit sorry for that
 The early steps focused on Ryzen’s personality and conversation style. You wanted it to be concise, humorous, self-respecting, and willing to give honest criticism instead of simply agreeing. You also wanted it to remember useful details about its creator, Saad Mohd Amir, and use conversation history to make replies feel more personal.
 
 Next, Ryzen gained a vision for working with the computer. The plan expanded to include agents for different jobs, desktop control, voice commands, screen awareness, file access, and a holographic-style desk. The agent team included roles such as Nova for coding, Aether for research, Vanguard for security, Indiana for codebase exploration, Voyager for travel planning, Bazar for sales and marketing, Hunter for career strategy, and Iris for browser automation. The goal was for Ryzen to choose a suitable agent when asked to handle a task and make its work visible in an agent town.
